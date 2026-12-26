@@ -2,28 +2,14 @@
 
 A Spring Boot microservices project for an online shopping backend, using Eureka for service discovery and separate MySQL databases for each core domain service.
 
-## Architecture & Services
+## Services & Databases
+- `discovery-server` — Eureka service registry
+- `api-service` — API entry point
+- `user-service` — `userdb`
+- `product-service` — `productdb`
+- `order-service` — `orderdb`
+- `payment-service` — `paymentdb`
 
-| Service | Purpose | Database |
-| :--- | :--- | :--- |
-| `discovery-server` | Eureka Service Registry for service discovery | — |
-| `api-service` | API service / entry point | — |
-| `user-service` | User management | `userdb` |
-| `product-service` | Product catalog management | `productdb` |
-| `order-service` | Order processing and orchestration | `orderdb` |
-| `payment-service` | Payment processing | `paymentdb` |
-
-## Prerequisites
-
-- Java (JDK 17+ recommended)
-- Maven (or use the included `mvnw` / `mvnw.cmd` wrapper in each service)
-- MySQL Server
-
-## Configuration & Setup
-
-1. **Create the MySQL databases:**
-   ```sql
-   CREATE DATABASE userdb;
-   CREATE DATABASE productdb;
-   CREATE DATABASE orderdb;
-   CREATE DATABASE paymentdb;
+## Setup
+1. Create `userdb`, `productdb`, `orderdb`, and `paymentdb` in MySQL.
+2. Start `discovery-server` first, then run the remaining services using `mvnw.cmd spring-boot:run` (Windows) or `./mvnw spring-boot:run` (macOS/Linux).
