@@ -25,7 +25,7 @@ public class OrderService {
             OrderRepository repository,
             ProductClient productClient,
             UserClient userClient,
-            CircuitBreakerFactory<?, ?>circuitBreakerFactory) {
+            CircuitBreakerFactory<?, ?> circuitBreakerFactory) {
         this.repository = repository;
         this.productClient = productClient;
         this.userClient = userClient;

@@ -23,7 +23,6 @@ public class Order {
     @Positive(message = "Quantity must be greater than zero")
     private int quantity;
 
-    
     private double totalPrice;
 
     private String status;
